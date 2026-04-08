@@ -1,0 +1,124 @@
+Research Multi-Agent System (type 'exit' to quit)
+------------------------------------------------------------
+Supervisor → Planner → Researcher → Critic → HITL save
+------------------------------------------------------------
+
+You: Порівняй підходи до RAG: naive, sentence-window та parent-child. Сформуй звіт.
+
+🔧 plan({'request': 'Порівняй підходи до RAG: naive, sentence-window та parent-child. Сформуй звіт.'})
+Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████| 201/201 [00:00<00:00, 10228.02it/s]
+XLMRobertaForSequenceClassification LOAD REPORT from: BAAI/bge-reranker-base
+Key                             | Status     |  | 
+--------------------------------+------------+--+-
+roberta.embeddings.position_ids | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED    :can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+  📎 ResearchPlan(
+       goal='Порівняти три підходи до RAG — naive, sentence-window та parent-child — з фокусом на те, як вони організовують chunking і retrieval, які мають переваги/недоліки, в яких сценаріях працюють краще, та сформувати практичні рекомендації щодо вибору підходу.',
+       search_queries=['RAG naive retrieval chunking baseline comparison', 'sentence-window retrieval RAG how it works advantages disadvantages', 'parent-child retriever RAG how it works advantages disadvantages', 'naive vs sentence-window vs parent-child RAG', 'RAG chunking strategies sentence window parent child', 'LangChain ParentDocumentRetriever explanation', 'LlamaIndex sentence window retrieval explanation', 'small-to-big retrieval sentence window RAG', 'RAG retrieval precision recall context completeness chunking', 'tradeoffs chunk size overlap retrieval quality RAG', 'parent child retrieval long documents context preservation', 'sentence window retrieval multi-sentence context preservation', 'baseline naive RAG fixed-size chunking limitations', 'RAG evaluation metrics retrieval accuracy faithfulness latency cost'],
+       sources_to_check=['knowledge_base', 'web'],
+       output_format='Структурований звіт українською мовою з такими розділами: 1) коротке визначення RAG; 2) окремий опис naive, sentence-window та parent-child; 3) порівняльна таблиця за критеріями: одиниця індексації, одиниця повернення в контекст, точність пошуку, повнота контексту, latency/cost, складність реалізації, ризик втрати контексту, найкращі use cases; 4) сильні та слабкі сторони кожного підходу; 5) практичні рекомендації, коли який підхід обирати; 6) підсумковий висновок. За можливості додати приклади пайплайнів/фреймворків (наприклад, LlamaIndex, LangChain) та явно відділити загальновідомі концепції від фреймворк-специфічних реалізацій.'
+     )
+  📎 [plan result]: {"goal":"Порівняти три підходи до RAG — naive, sentence-window та parent-child — з фокусом на те, як вони організовують chunking і retrieval, які мають переваги/недоліки, в яких сценаріях працюють кра...
+
+🔧 research({'request': 'Виконай дослідження за таким планом і підготуй детальні findings українською:\n\nGoal: Порівняти три підход)
+  📎 [research result]: # Структурований звіт: порівняння naive, sentence-window та parent-child підходів у RAG
+
+## 1) Коротке визначення RAG
+
+**Retrieval-Augmented Generation (RAG)** — це підхід, у якому LLM перед генераціє...
+
+🔧 critique({'findings': '# Структурований звіт: порівняння naive, sentence-window та parent-child підходів у RAG\n\n## 1) Коротке в)
+
+  📎 CritiqueResult(
+       verdict='REVISE',
+       is_fresh=False,
+       is_complete=False,
+       is_well_structured=True,
+       strengths=['Звіт логічно організований: є визначення, окремі описи трьох підходів, порівняльна таблиця, рекомендації, метрики та підсумок.', "Коректно схоплено базову ідею trade-off'у: small chunks покращують retrieval precision, larger returned context покращує completeness.", 'Чітко відділено загальну концепцію від фреймворк-специфічних реалізацій.', 'Використано локальну базу знань для базового визначення RAG; це підтверджується passages з retrieval-augmented-generation.pdf p.0–1.', 'Практичні поради подані у придатному для звіту форматі.'],
+       gaps=['Freshness не підтверджено: автор сам зазначив, що web_search не дав результатів, тому фреймворк-специфічні твердження про LlamaIndex і LangChain не верифіковані станом на 2026-04-08.', 'У звіті немає дат/версій для API-класів. Твердження про SentenceWindowNodeParser і ParentDocumentRetriever можуть бути концептуально правильними, але без перевірки актуальності назв, модулів і статусу API.', 'Completeness частково недостатня: запит — це порівняння підходів у RAG, але відсутній окремий блок про типові failure modes та критерії вибору на основі типу корпусу/запитів у більш формалізованому вигляді (напр., коли потрібен document-level reasoning, cross-section aggregation, multi-hop retrieval).', 'Не вистачає застереження, що sentence-window і parent-child не взаємовиключні й можуть комбінуватися з reranking, metadata filtering, hybrid search, contextual compression; це важливий пропущений аспект практичного порівняння.', 'Немає незалежної зовнішньої верифікації емпіричних тверджень про latency/cost/quality; вони подані як узагальнення без джерел або бенчмарків.', "Термін 'naive RAG' подано як загальноприйнятий, але варто уточнити, що це радше практичний неформальний baseline-термін, а не строго стандартизована академічна категорія."],
+       revision_requests=['Повторно перевірити зовнішні джерела станом на 2026-04-08 і додати актуальні посилання/дати для фреймворк-специфічних тверджень про LlamaIndex та LangChain; якщо API змінилися, оновити назви або позначити як historical pattern.', 'Для кожного з трьох підходів додати explicit caveats: де вони ламаються (multi-hop, таблиці, код, перехресні посилання між секціями, long-range dependencies).', "Уточнити, що 'naive', 'sentence-window', 'parent-child' — це патерни chunking/retrieval design, а не взаємовиключні продукти; додати короткий блок про комбінації з reranking/hybrid retrieval/metadata filters.", "Підкріпити або пом'якшити claims про latency/cost/quality: або дати джерела/бенчмарки, або явно позначити це як heuristic expectations.", 'Додати коротку decision-matrix для вибору за типом даних: prose, legal, manuals, tables, code, FAQ, multi-document QA.', 'Якщо зовнішня верифікація інструментально недоступна, знизити категоричність формулювань у framework-specific частинах і чітко маркувати їх як неперевірені станом на поточну дату.']    
+     ) 🔄
+  📎 [critique result]: {"verdict":"REVISE","is_fresh":false,"is_complete":false,"is_well_structured":true,"strengths":["Звіт логічно організований: є визначення, окремі описи трьох підходів, порівняльна таблиця, рекомендаці...
+
+🔧 research({'request': "Доопрацюй попередні findings з урахуванням критики. Потрібно: 1) знизити категоричність та явно позначити н)
+  📎 [research result]: Нижче — **доопрацьований звіт** з урахуванням критики. Я **знизив категоричність**, **відокремив загальні патерни від framework-specific реалізацій**, додав **failure modes**, **decision matrix**, а т...
+
+🔧 critique({'findings': 'Нижче — **доопрацьований звіт** з урахуванням критики. Я **знизив категоричність**, **відокремив загальні )
+
+  📎 CritiqueResult(
+       verdict='REVISE',
+       is_fresh=False,
+       is_complete=True,
+       is_well_structured=True,
+       strengths=['Звіт став значно обережнішим у формулюваннях: heuristic claims чітко відокремлені від верифікованих фактів.', 'Структура логічна й придатна для звіту: є визначення термінів, порівняння патернів, failure modes, decision matrix, practical recommendations.', 'Добре виправлено попередню проблему з надмірною категоричністю: sentence-window і parent-child подані як design patterns, а не як жорсткі взаємовиключні класи.', 'Покрито важливі прикладні аспекти, які часто пропускають: tables, code, multi-hop, cross-section links, long-range dependencies.', 'Є чесний caveat щодо недоступності зовнішньої веб-верифікації та неповної перевіреності framework-specific claims.'],
+       gaps=['Freshness не задоволено: зовнішня верифікація станом на 2026-04-08 фактично не виконана. У наявних інструментах web_search повернув помилку/порожньо, тож актуальність framework-specific тверджень і наявність новіших джерел не перевірені.', 'База знань, на яку спирається звіт, занадто загальна: retrieval-augmented-generation.pdf і large-language-model.pdf підтверджують лише загальне визначення RAG, але не підтверджують specific claims про sentence-window, parent-child, legal/manuals/code/table patterns.', 'У knowledge base є лише дуже слабка опора для LangChain (langchain.pdf, по суті загальна/довідкова сторінка), але немає підтвердження актуальних назв класів, модулів чи рекомендацій.', 'Деякі твердження про practical defaults для legal/manuals/code/tables залишаються експертними узагальненнями без конкретних джерел або benchmark references.', "Розділ 'Джерела' формально слабкий: cited sources не мапляться на більшість детальних тез у тексті, тому traceability недостатня."],
+       revision_requests=['Оновити evidence base: додати конкретні джерела по sentence-window, hierarchical/parent-child retrieval, а також по structure-aware retrieval for tables/code. Якщо web_search знову недоступний, явно зазначити, що висновки нижче є expert synthesis rather than sourced findings.', "Прибрати або ще сильніше пом'якшити framework-specific згадки про LlamaIndex/LangChain, якщо неможливо підтвердити їх актуальними документами станом на 2026-04-08.", "Перебудувати секцію 'Джерела' так, щоб кожна суттєва теза мала або citation, або explicit label 'heuristic / practitioner consensus'.", "Додати окремий короткий блок 'What is sourced vs. what is heuristic' у форматі таблиці для кращої аудиторської перевірки.", "Якщо мета — готовий аналітичний звіт, додати 2 колонки до decision matrix: 'evidence strength' і 'when not to use', щоб відрізняти перевірені рекомендації від практичних евристик."]       
+     ) 🔄
+  📎 [critique result]: {"verdict":"REVISE","is_fresh":false,"is_complete":true,"is_well_structured":true,"strengths":["Звіт став значно обережнішим у формулюваннях: heuristic claims чітко відокремлені від верифікованих факт...
+
+🔧 save_report({'filename': 'rag_approaches_comparison_report.md', 'content': '# Порівняння підходів до RAG: naive, sentence-window та )
+============================================================
+⏸️  ACTION REQUIRES APPROVAL
+============================================================
+  Tool:  save_report
+  File:  rag_approaches_comparison_report.md
+  Preview:
+
+    # Порівняння підходів до RAG: naive, sentence-window та parent-child
+
+    > **Статус звіту:** сформовано після 2 раундів дослідження та 2 раундів критики.
+    >
+    > **Важливий caveat щодо freshness (станом на 2026-04-08):** зовнішня веб-верифікація в цьому середовищі була недоступна, тому частина висновків нижче є **expert synthesis / practitioner heuristics**, а не повністю зовнішньо підтвердженими findings. Framework-specific згадки слід читати обережно.       
+
+    ---
+
+    ## 1) Коротке визначення RAG
+
+    **Retrieval-Augmented Generation (RAG)** — це підхід, у якому LLM перед генерацією відповіді отримує зовнішній контекст із документів або knowledge store. Типовий пайплайн:
+    1. документи розбиваються на фрагменти;
+    2. фрагменти індексуються;
+    3. retriever знаходить релевантні фрагменти за запитом;
+    4. вони додаються в prompt;
+    ... (252 lines total)
+
+👉 approve / edit / reject: approve
+
+✅ Approved! Report saved to output/rag_approaches_comparison_report.md
+
+Agent: Звіт готовий і збережений: `output\rag_approaches_comparison_report.md`
+
+Що зроблено:
+- **Раундів дослідження:** 2
+- **Раундів критики:** 2
+
+Що знайдено:
+- Порівняно три патерни RAG: **naive (baseline chunk retrieval)**, **sentence-window**, **parent-child**
+- Додано:
+  - порівняльну таблицю,
+  - типові **failure modes**,
+  - **decision matrix** за типом даних,
+  - практичні рекомендації щодо вибору підходу
+
+Що було виправлено після критики:
+- знижено категоричність формулювань;
+- явно зазначено, що **naive / sentence-window / parent-child** — це радше **design patterns**, а не строго взаємовиключні категорії;
+- уточнено, що **“naive RAG”** — неформальний baseline-термін;
+- додано блоки про **multi-hop, tables, code, cross-section links, long-range dependencies**;
+- claims про **latency / cost / quality** перемарковані як **heuristic expectations**;
+- framework-specific згадки позначені як **неповністю верифіковані**, бо зовнішня web-перевірка в цьому середовищі була недоступна.
+
+Короткий висновок:
+- **Naive** — найкращий для швидкого старту й baseline.
+- **Sentence-window** — коли потрібен точний локальний пошук із сусіднім контекстом.
+- **Parent-child** — коли документи довгі й структуровані, а відповідь потребує ширшої секції.
+
+Якщо хочеш, я можу ще одразу підготувати:
+1. **коротку executive summary на 1 сторінку**, або
+2. **версію у вигляді decision memo для команди/архітектора**.
+
+You: quit
+Goodbye!
